@@ -19,13 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-This license covers the files written for this repository (setup.sh,
-compose.yaml, podman/, config/ templates, docs/, README files).
-
-The files in mutators/ are community mutators for Killing Floor 1. They are
-included as they were shared by their authors, who keep all rights to them.
-Killing Floor is a trademark of Tripwire Interactive. This project is not
-affiliated with Tripwire Interactive or LinuxGSM.
