@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#2a1414"/>
+      <stop offset="1" stop-color="#0c0707"/>
+    </radialGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="36" fill="url(#bg)" stroke="#5a1a1a" stroke-width="4"/>
+  <!-- crosshair -->
+  <circle cx="128" cy="120" r="70" fill="none" stroke="#b3171d" stroke-width="10"/>
+  <circle cx="128" cy="120" r="44" fill="none" stroke="#6e1013" stroke-width="4"/>
+  <rect x="122" y="30" width="12" height="40" fill="#b3171d"/>
+  <rect x="122" y="170" width="12" height="40" fill="#b3171d"/>
+  <rect x="38" y="114" width="40" height="12" fill="#b3171d"/>
+  <rect x="178" y="114" width="40" height="12" fill="#b3171d"/>
+  <text x="128" y="136" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="46" fill="#e9dcd6" letter-spacing="1">KF1</text>
+  <!-- drips -->
+  <path d="M96 190 q4 18 0 26 a6 6 0 1 0 12 0 q-4 -8 0 -26 z" fill="#8e1216"/>
+  <path d="M150 186 q3 12 0 18 a5 5 0 1 0 10 0 q-3 -6 0 -18 z" fill="#8e1216"/>
+</svg>

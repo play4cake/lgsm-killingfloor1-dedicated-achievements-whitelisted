@@ -1,0 +1,39 @@
+# Killing Floor 1 dedicated server (LinuxGSM) as a Podman Quadlet unit.
+# Install with: sudo ./setup.sh --install-quadlet
+# (it fills in {{...}} from .env and copies this file to /etc/containers/systemd/)
+[Unit]
+Description=Killing Floor 1 dedicated server (LinuxGSM)
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+ContainerName=lgsm-killingfloor
+Image=docker.io/gameservermanagers/gameserver:kf
+# podman auto-update pulls a newer image and rolls back if it does not get healthy
+AutoUpdate=registry
+Notify=healthy
+SeccompProfile=unconfined
+PublishPort={{GAME_PORT}}:{{GAME_PORT}}/udp
+PublishPort={{QUERY_PORT}}:{{QUERY_PORT}}/udp
+PublishPort={{GAMESPY_PORT}}:{{GAMESPY_PORT}}/udp
+PublishPort={{STEAM_PORT}}:{{STEAM_PORT}}/udp
+PublishPort={{MASTER_PORT}}:{{MASTER_PORT}}/tcp
+PublishPort={{MASTER_PORT}}:{{MASTER_PORT}}/udp
+# Web admin, see WEBADMIN_ENABLED in .env
+#PublishPort={{WEBADMIN_PORT}}:{{WEBADMIN_PORT}}/tcp
+Volume={{DATA_PATH}}:/data:Z
+# The game process (ucc-bin) is running and is not a zombie
+HealthCmd=pgrep -f '[u]cc-bin' | xargs -r ps -o stat= -p | grep -qv Z
+HealthInterval=90s
+HealthTimeout=10s
+HealthStartPeriod=120s
+HealthRetries=4
+LogDriver=journald
+
+[Service]
+Restart=always
+# The first start downloads the game before it becomes healthy
+TimeoutStartSec=3600
+
+[Install]
+WantedBy=multi-user.target

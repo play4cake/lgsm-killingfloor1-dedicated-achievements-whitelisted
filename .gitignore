@@ -1,0 +1,4 @@
+# Local settings with real names and passwords
+.env
+# Game files, LinuxGSM configs and logs created by setup.sh and the container
+data/

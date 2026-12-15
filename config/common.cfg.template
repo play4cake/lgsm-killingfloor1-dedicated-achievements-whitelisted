@@ -1,0 +1,15 @@
+# LinuxGSM settings for all instances. Written by setup.sh from .env, do not edit here.
+# Docs: https://docs.linuxgsm.com/configuration/linuxgsm-config
+
+## SteamCMD login (Killing Floor 1 server files need a Steam account)
+steamuser="{{STEAM_USER}}"
+steampass='{{STEAM_PASS}}'
+
+## Update the game on every start
+updateonstart="on"
+
+## Show the server in the Steam master list
+steammaster="true"
+
+## Anonymous usage stats for LinuxGSM developers
+stats="off"

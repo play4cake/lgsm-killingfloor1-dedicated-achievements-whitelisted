@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#170c0c"/><stop offset="1" stop-color="#0a0606"/></linearGradient></defs>
+  <rect width="1280" height="640" fill="url(#g)"/>
+  <g fill="#7a0f12" opacity="0.55"><circle cx="1130.0" cy="498.8" r="36.4"/><circle cx="1169.0" cy="499.1" r="3.9"/><circle cx="1230.2" cy="503.0" r="10.4"/><circle cx="1112.6" cy="410.7" r="2.7"/><circle cx="1059.0" cy="531.5" r="4.7"/><circle cx="1128.5" cy="451.2" r="11.5"/><circle cx="1200.7" cy="483.6" r="11.6"/><circle cx="1162.3" cy="521.4" r="4.6"/><circle cx="1192.7" cy="542.0" r="4.3"/><circle cx="1096.4" cy="444.0" r="8.7"/><circle cx="1189.4" cy="510.2" r="10.5"/><circle cx="1100.6" cy="580.3" r="7.4"/><circle cx="1107.2" cy="428.9" r="8.7"/><circle cx="1218.7" cy="483.8" r="4.5"/><circle cx="1117.4" cy="568.8" r="4.9"/></g>
+  <clipPath id="cp614"><rect x="0" y="614" width="1280" height="26"/></clipPath><g clip-path="url(#cp614)"><rect x="0" y="614" width="1280" height="26" fill="#1a1010"/><polygon points="-26,640 0,614 20.0,614 -6.0,640" fill="#5c1214"/><polygon points="14,640 40,614 60.0,614 34.0,640" fill="#5c1214"/><polygon points="54,640 80,614 100.0,614 74.0,640" fill="#5c1214"/><polygon points="94,640 120,614 140.0,614 114.0,640" fill="#5c1214"/><polygon points="134,640 160,614 180.0,614 154.0,640" fill="#5c1214"/><polygon points="174,640 200,614 220.0,614 194.0,640" fill="#5c1214"/><polygon points="214,640 240,614 260.0,614 234.0,640" fill="#5c1214"/><polygon points="254,640 280,614 300.0,614 274.0,640" fill="#5c1214"/><polygon points="294,640 320,614 340.0,614 314.0,640" fill="#5c1214"/><polygon points="334,640 360,614 380.0,614 354.0,640" fill="#5c1214"/><polygon points="374,640 400,614 420.0,614 394.0,640" fill="#5c1214"/><polygon points="414,640 440,614 460.0,614 434.0,640" fill="#5c1214"/><polygon points="454,640 480,614 500.0,614 474.0,640" fill="#5c1214"/><polygon points="494,640 520,614 540.0,614 514.0,640" fill="#5c1214"/><polygon points="534,640 560,614 580.0,614 554.0,640" fill="#5c1214"/><polygon points="574,640 600,614 620.0,614 594.0,640" fill="#5c1214"/><polygon points="614,640 640,614 660.0,614 634.0,640" fill="#5c1214"/><polygon points="654,640 680,614 700.0,614 674.0,640" fill="#5c1214"/><polygon points="694,640 720,614 740.0,614 714.0,640" fill="#5c1214"/><polygon points="734,640 760,614 780.0,614 754.0,640" fill="#5c1214"/><polygon points="774,640 800,614 820.0,614 794.0,640" fill="#5c1214"/><polygon points="814,640 840,614 860.0,614 834.0,640" fill="#5c1214"/><polygon points="854,640 880,614 900.0,614 874.0,640" fill="#5c1214"/><polygon points="894,640 920,614 940.0,614 914.0,640" fill="#5c1214"/><polygon points="934,640 960,614 980.0,614 954.0,640" fill="#5c1214"/><polygon points="974,640 1000,614 1020.0,614 994.0,640" fill="#5c1214"/><polygon points="1014,640 1040,614 1060.0,614 1034.0,640" fill="#5c1214"/><polygon points="1054,640 1080,614 1100.0,614 1074.0,640" fill="#5c1214"/><polygon points="1094,640 1120,614 1140.0,614 1114.0,640" fill="#5c1214"/><polygon points="1134,640 1160,614 1180.0,614 1154.0,640" fill="#5c1214"/><polygon points="1174,640 1200,614 1220.0,614 1194.0,640" fill="#5c1214"/><polygon points="1214,640 1240,614 1260.0,614 1234.0,640" fill="#5c1214"/><polygon points="1254,640 1280,614 1300.0,614 1274.0,640" fill="#5c1214"/><polygon points="1294,640 1320,614 1340.0,614 1314.0,640" fill="#5c1214"/></g>
+  <g transform="translate(80,190) scale(0.9375)">  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#2a1414"/>
+      <stop offset="1" stop-color="#0c0707"/>
+    </radialGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="36" fill="url(#bg)" stroke="#5a1a1a" stroke-width="4"/>
+  <!-- crosshair -->
+  <circle cx="128" cy="120" r="70" fill="none" stroke="#b3171d" stroke-width="10"/>
+  <circle cx="128" cy="120" r="44" fill="none" stroke="#6e1013" stroke-width="4"/>
+  <rect x="122" y="30" width="12" height="40" fill="#b3171d"/>
+  <rect x="122" y="170" width="12" height="40" fill="#b3171d"/>
+  <rect x="38" y="114" width="40" height="12" fill="#b3171d"/>
+  <rect x="178" y="114" width="40" height="12" fill="#b3171d"/>
+  <text x="128" y="136" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="46" fill="#e9dcd6" letter-spacing="1">KF1</text>
+  <!-- drips -->
+  <path d="M96 190 q4 18 0 26 a6 6 0 1 0 12 0 q-4 -8 0 -26 z" fill="#8e1216"/>
+  <path d="M150 186 q3 12 0 18 a5 5 0 1 0 10 0 q-3 -6 0 -18 z" fill="#8e1216"/>
+</g>
+  <text x="370" y="300" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="80" fill="#c4161d" letter-spacing="3">KILLING FLOOR 1</text>
+  <text x="370" y="360" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#e3d6d0">dedicated server · LinuxGSM</text>
+  <text x="370" y="414" font-family="DejaVu Sans Mono, monospace" font-size="26" fill="#9c8a84">Docker · Podman · 8 mutators · ready config</text>
+</svg>

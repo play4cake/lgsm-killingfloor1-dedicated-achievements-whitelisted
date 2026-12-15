@@ -1,0 +1,14 @@
+# LinuxGSM settings for the kfserver instance. Written by setup.sh from .env, do not edit here.
+# Docs: https://docs.linuxgsm.com/configuration/start-parameters
+
+## Listen on all addresses (the container is behind Docker/Podman NAT)
+ip="0.0.0.0"
+displayip=""
+
+## First map, player limit and mutator preset
+defaultmap="{{DEFAULT_MAP}}.rom"
+maxplayers="{{MAX_PLAYERS}}"
+mutators="{{MUTATORS}}"
+
+## Start line. VACSecured=true keeps the server VAC secured.
+startparameters="server ${defaultmap}?game=KFmod.KFGameType?VACSecured=true?MaxPlayers=${maxplayers}?mutator=${mutators} -nohomedir ini=${servercfg} log=${gamelog}"

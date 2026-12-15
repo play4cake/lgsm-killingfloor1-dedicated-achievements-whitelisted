@@ -1,0 +1,33 @@
+# Killing Floor 1 dedicated server (LinuxGSM) for Docker.
+# Settings come from .env. Run ./setup.sh first, then: docker compose up -d
+services:
+  killingfloor:
+    image: docker.io/gameservermanagers/gameserver:kf
+    container_name: lgsm-killingfloor
+    restart: unless-stopped
+    # The old Unreal Engine 2 server needs syscalls the default seccomp profile blocks
+    security_opt:
+      - seccomp=unconfined
+    ports:
+      - "${GAME_PORT}:${GAME_PORT}/udp"        # game
+      - "${QUERY_PORT}:${QUERY_PORT}/udp"      # query (game port + 1)
+      - "${GAMESPY_PORT}:${GAMESPY_PORT}/udp"  # GameSpy query (server browser)
+      - "${STEAM_PORT}:${STEAM_PORT}/udp"      # Steam
+      - "${MASTER_PORT}:${MASTER_PORT}/tcp"    # master server
+      - "${MASTER_PORT}:${MASTER_PORT}/udp"
+      # - "${WEBADMIN_PORT}:${WEBADMIN_PORT}/tcp"  # web admin, see WEBADMIN_ENABLED in .env
+    volumes:
+      - ${DATA_DIR}:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "2m"
+        max-file: "5"
+    # Simple check: the game process (ucc-bin) is running and is not a zombie.
+    # The first start downloads the game, so give it time.
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -f '[u]cc-bin' | xargs -r ps -o stat= -p | grep -qv Z"]
+      interval: 90s
+      timeout: 10s
+      start_period: 10m
+      retries: 4
