@@ -3,10 +3,12 @@
 <p align="center"><a href="#english">🇬🇧 English</a> · <a href="#russian">🇷🇺 Русский</a></p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/game-Killing_Floor-8b0000" alt="Killing Floor">
   <img src="https://img.shields.io/badge/LinuxGSM-kfserver-c4161d" alt="LinuxGSM">
   <img src="https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white" alt="Docker">
   <img src="https://img.shields.io/badge/Podman-Quadlet-892CA0?logo=podman&logoColor=white" alt="Podman">
-  <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT">
+  <img src="https://img.shields.io/badge/mutators-8-b8860b" alt="8 mutators">
+  <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="MIT">
 </p>
 
 <a id="contents"></a>
@@ -172,6 +174,8 @@ For a full copy: `sudo tar czf kf1-backup.tgz .env data/config-lgsm data/serverf
 - The authors of the mutators in `mutators/`. They keep all rights to their work
 - Killing Floor is made by Tripwire Interactive. This project is not affiliated with them
 
+Our own files are under the [MIT license](LICENSE). Third-party files: [THIRD-PARTY.md](THIRD-PARTY.md).
+
 <p align="right"><a href="#contents">⬆️ Contents</a></p>
 
 ---
@@ -321,5 +325,7 @@ journalctl -u lgsm-killingfloor -f
 - [LinuxGSM](https://linuxgsm.com) и его [образы игровых серверов](https://github.com/GameServerManagers/docker-gameserver)
 - Авторы мутаторов из `mutators/`. Все права на их работу остаются за ними
 - Killing Floor создан Tripwire Interactive. Проект с ними не связан
+
+Наши собственные файлы под [лицензией MIT](LICENSE). Сторонние файлы: [THIRD-PARTY.md](THIRD-PARTY.md).
 
 <p align="right"><a href="#contents">⬆️ К содержанию</a></p>
