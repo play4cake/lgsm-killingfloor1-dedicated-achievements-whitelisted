@@ -23,6 +23,7 @@
 | [📦 What you need](#en-what-you-need) | [📦 Что нужно](#ru-what-you-need) |
 | [🚀 Quick start with Docker](#en-quick-start-with-docker) | [🚀 Быстрый старт с Docker](#ru-quick-start-with-docker) |
 | [🦭 Podman (Quadlet)](#en-podman-quadlet) | [🦭 Podman (Quadlet)](#ru-podman-quadlet) |
+| [🧰 Without compose: docker run, podman run](#en-without-compose) | [🧰 Без compose: docker run, podman run](#ru-without-compose) |
 | [⚙️ Settings (.env)](#en-settings-env) | [⚙️ Настройки (.env)](#ru-settings-env) |
 | [🔄 Updates](#en-updates) | [🔄 Обновления](#ru-updates) |
 | [🛟 Backups](#en-backups) | [🛟 Бэкапы](#ru-backups) |
@@ -121,6 +122,33 @@ journalctl -u lgsm-killingfloor -f
 and data path. The server starts on boot.
 
 Want to see what will be written first? Run `./setup.sh --dry-run`.
+
+<a id="en-without-compose"></a>
+## 🧰 Without compose: docker run, podman run
+
+`podman compose up -d` works with the same `compose.yaml` (Podman needs `podman-compose` or the Docker compose plugin for that).
+
+No compose at all? This is the same container in one command. `.env` and `setup.sh` stay as they are, and the first line loads `.env` into your shell:
+
+```bash
+sudo ./setup.sh           # prepares ./data, as above
+set -a; . ./.env; set +a      # the same .env as for compose
+docker run -d --name lgsm-killingfloor --restart unless-stopped \
+  --security-opt seccomp=unconfined \
+  -p "$GAME_PORT:$GAME_PORT/udp" -p "$QUERY_PORT:$QUERY_PORT/udp" \
+  -p "$GAMESPY_PORT:$GAMESPY_PORT/udp" -p "$STEAM_PORT:$STEAM_PORT/udp" \
+  -p "$MASTER_PORT:$MASTER_PORT/tcp" -p "$MASTER_PORT:$MASTER_PORT/udp" \
+  -v "$(readlink -m "$DATA_DIR"):/data" \
+  --health-cmd "pgrep -f '[u]cc-bin' | xargs -r ps -o stat= -p | grep -qv Z" \
+  --health-interval 90s --health-timeout 10s --health-start-period 10m --health-retries 4 \
+  --log-opt max-size=2m --log-opt max-file=5 \
+  docker.io/gameservermanagers/gameserver:kf
+```
+
+When the download is done, run `sudo ./setup.sh` again and `docker restart lgsm-killingfloor`, as above. Web admin: add `-p "$WEBADMIN_PORT:$WEBADMIN_PORT/tcp"`.
+
+- 🦭 **Podman:** the same command with `sudo podman run`. On SELinux systems (Fedora, RHEL, Rocky) write `/data:Z` instead of `/data`. After a reboot a `podman run` container starts again only with `podman-restart.service` turned on, so for a server the Quadlet unit above is better.
+- 📜 Logs: `docker logs -f lgsm-killingfloor`. Stop and remove: `docker rm -f lgsm-killingfloor` (the game stays in `DATA_DIR`). Update the image: `docker pull` the same image, `docker rm -f lgsm-killingfloor` and run the command again.
 
 <a id="en-settings-env"></a>
 ## ⚙️ Settings (.env)
@@ -273,6 +301,33 @@ journalctl -u lgsm-killingfloor -f
 и путём к данным. Сервер будет стартовать вместе с системой.
 
 Хочешь сначала посмотреть, что будет записано? Запусти `./setup.sh --dry-run`.
+
+<a id="ru-without-compose"></a>
+## 🧰 Без compose: docker run, podman run
+
+`podman compose up -d` работает с тем же `compose.yaml` (Podman'у для этого нужен `podman-compose` или плагин Docker compose).
+
+Совсем без compose? Это тот же контейнер одной командой. `.env` и `setup.sh` остаются как есть, а первая строка загружает `.env` в твою оболочку:
+
+```bash
+sudo ./setup.sh           # подготовит ./data, как выше
+set -a; . ./.env; set +a      # тот же .env, что и для compose
+docker run -d --name lgsm-killingfloor --restart unless-stopped \
+  --security-opt seccomp=unconfined \
+  -p "$GAME_PORT:$GAME_PORT/udp" -p "$QUERY_PORT:$QUERY_PORT/udp" \
+  -p "$GAMESPY_PORT:$GAMESPY_PORT/udp" -p "$STEAM_PORT:$STEAM_PORT/udp" \
+  -p "$MASTER_PORT:$MASTER_PORT/tcp" -p "$MASTER_PORT:$MASTER_PORT/udp" \
+  -v "$(readlink -m "$DATA_DIR"):/data" \
+  --health-cmd "pgrep -f '[u]cc-bin' | xargs -r ps -o stat= -p | grep -qv Z" \
+  --health-interval 90s --health-timeout 10s --health-start-period 10m --health-retries 4 \
+  --log-opt max-size=2m --log-opt max-file=5 \
+  docker.io/gameservermanagers/gameserver:kf
+```
+
+Когда загрузка закончится, ещё раз `sudo ./setup.sh` и `docker restart lgsm-killingfloor`, как выше. Веб-админка: добавь `-p "$WEBADMIN_PORT:$WEBADMIN_PORT/tcp"`.
+
+- 🦭 **Podman:** та же команда с `sudo podman run`. На системах с SELinux (Fedora, RHEL, Rocky) пиши `/data:Z` вместо `/data`. Контейнер из `podman run` после перезагрузки поднимется сам, только если включён `podman-restart.service`, поэтому для сервера лучше юнит Quadlet выше.
+- 📜 Логи: `docker logs -f lgsm-killingfloor`. Остановить и удалить: `docker rm -f lgsm-killingfloor` (игра останется в `DATA_DIR`). Обновить образ: `docker pull` того же образа, `docker rm -f lgsm-killingfloor` и снова команда выше.
 
 <a id="ru-settings-env"></a>
 ## ⚙️ Настройки (.env)
