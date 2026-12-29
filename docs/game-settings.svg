@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="430" viewBox="0 0 1280 430">
+  <!-- DIFFICULTY and GAME_LENGTH values from .env.example -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#120f26"/><stop offset="0.6" stop-color="#1a1538"/><stop offset="1" stop-color="#241d4d"/></linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2157"/><stop offset="1" stop-color="#211a47"/></linearGradient>
+    <linearGradient id="blk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#30276a"/><stop offset="1" stop-color="#2a2159"/></linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2159"/><stop offset="1" stop-color="#231b4a"/></linearGradient>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff5a5f"/><stop offset="1" stop-color="#b3202a"/></linearGradient>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.2" fill="#b9a8ff" opacity="0.12"/></pattern>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000000" flood-opacity="0.45"/></filter>
+    
+  </defs>
+  <rect width="1280" height="430" rx="16" fill="url(#bg)"/>
+  <rect width="1280" height="430" rx="16" fill="url(#dots)"/>
+  <g font-family="DejaVu Sans, Noto Sans, sans-serif" fill="#f1eeff">
+<text x="40" y="48" font-size="26" fill="#ffffff" font-weight="bold">Pick your game in .env</text>
+<rect x="40" y="58" width="120" height="3" rx="1.5" fill="url(#hdr)"/>
+<text x="40" y="84" font-size="14" fill="#a99be0">two lines in .env, then sudo ./setup.sh and a restart · the marked values are the defaults</text>
+<text x="40" y="140" font-size="16" fill="#ffffff" font-weight="bold"><tspan font-family="Noto Color Emoji, sans-serif">💀</tspan> DIFFICULTY</text>
+<rect x="30.0" y="156" width="234.4" height="86" rx="11" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1" filter="url(#sh)"/>
+<text x="48.0" y="204" font-size="34" fill="#5ee6a0" font-weight="bold" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">1</text>
+<text x="80.0" y="190" font-size="15" fill="#ffffff" font-weight="bold">Beginner</text>
+<text x="80.0" y="209" font-size="12" fill="#c8bdf2"></text>
+<rect x="80.0" y="220" width="11" height="8" rx="2" fill="#5ee6a0"/>
+<rect x="94.0" y="220" width="11" height="8" rx="2" fill="#171233"/>
+<rect x="108.0" y="220" width="11" height="8" rx="2" fill="#171233"/>
+<rect x="122.0" y="220" width="11" height="8" rx="2" fill="#171233"/>
+<rect x="136.0" y="220" width="11" height="8" rx="2" fill="#171233"/>
+<rect x="276.4" y="156" width="234.4" height="86" rx="11" fill="url(#card)" stroke="#b8e65e" stroke-opacity="1" filter="url(#sh)" stroke-width="2.5"/>
+<text x="294.4" y="204" font-size="34" fill="#b8e65e" font-weight="bold" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">2</text>
+<text x="326.4" y="190" font-size="15" fill="#ffffff" font-weight="bold">Normal</text>
+<text x="326.4" y="209" font-size="12" fill="#c8bdf2"></text>
+<rect x="326.4" y="220" width="11" height="8" rx="2" fill="#b8e65e"/>
+<rect x="340.4" y="220" width="11" height="8" rx="2" fill="#b8e65e"/>
+<rect x="354.4" y="220" width="11" height="8" rx="2" fill="#171233"/>
+<rect x="368.4" y="220" width="11" height="8" rx="2" fill="#171233"/>
+<rect x="382.4" y="220" width="11" height="8" rx="2" fill="#171233"/>
+<rect x="440.79999999999995" y="164" width="60" height="18" rx="9" fill="#b8e65e"/>
+<text x="470.79999999999995" y="177" font-size="10.5" fill="#120f26" font-weight="bold" text-anchor="middle">default</text>
+<rect x="522.8" y="156" width="234.4" height="86" rx="11" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1" filter="url(#sh)"/>
+<text x="540.8" y="204" font-size="34" fill="#ffb84d" font-weight="bold" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">4</text>
+<text x="572.8" y="190" font-size="15" fill="#ffffff" font-weight="bold">Hard</text>
+<text x="572.8" y="209" font-size="12" fill="#c8bdf2"></text>
+<rect x="572.8" y="220" width="11" height="8" rx="2" fill="#ffb84d"/>
+<rect x="586.8" y="220" width="11" height="8" rx="2" fill="#ffb84d"/>
+<rect x="600.8" y="220" width="11" height="8" rx="2" fill="#ffb84d"/>
+<rect x="614.8" y="220" width="11" height="8" rx="2" fill="#171233"/>
+<rect x="628.8" y="220" width="11" height="8" rx="2" fill="#171233"/>
+<rect x="769.2" y="156" width="234.4" height="86" rx="11" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1" filter="url(#sh)"/>
+<text x="787.2" y="204" font-size="34" fill="#ff8a5c" font-weight="bold" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">5</text>
+<text x="819.2" y="190" font-size="15" fill="#ffffff" font-weight="bold">Suicidal</text>
+<text x="819.2" y="209" font-size="12" fill="#c8bdf2"></text>
+<rect x="819.2" y="220" width="11" height="8" rx="2" fill="#ff8a5c"/>
+<rect x="833.2" y="220" width="11" height="8" rx="2" fill="#ff8a5c"/>
+<rect x="847.2" y="220" width="11" height="8" rx="2" fill="#ff8a5c"/>
+<rect x="861.2" y="220" width="11" height="8" rx="2" fill="#ff8a5c"/>
+<rect x="875.2" y="220" width="11" height="8" rx="2" fill="#171233"/>
+<rect x="1015.6" y="156" width="234.4" height="86" rx="11" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1" filter="url(#sh)"/>
+<text x="1033.6" y="204" font-size="34" fill="#ff5a5f" font-weight="bold" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">7</text>
+<text x="1065.6" y="190" font-size="15" fill="#ffffff" font-weight="bold">Hell on Earth</text>
+<text x="1065.6" y="209" font-size="12" fill="#c8bdf2"></text>
+<rect x="1065.6" y="220" width="11" height="8" rx="2" fill="#ff5a5f"/>
+<rect x="1079.6" y="220" width="11" height="8" rx="2" fill="#ff5a5f"/>
+<rect x="1093.6" y="220" width="11" height="8" rx="2" fill="#ff5a5f"/>
+<rect x="1107.6" y="220" width="11" height="8" rx="2" fill="#ff5a5f"/>
+<rect x="1121.6" y="220" width="11" height="8" rx="2" fill="#ff5a5f"/>
+<text x="40" y="298" font-size="16" fill="#ffffff" font-weight="bold"><tspan font-family="Noto Color Emoji, sans-serif">⏱️</tspan> GAME_LENGTH</text>
+<rect x="30.0" y="314" width="398.6666666666667" height="86" rx="11" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1" filter="url(#sh)"/>
+<text x="48.0" y="362" font-size="34" fill="#7cc4ff" font-weight="bold" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">0</text>
+<text x="80.0" y="348" font-size="15" fill="#ffffff" font-weight="bold">Short</text>
+<text x="80.0" y="367" font-size="12" fill="#c8bdf2">4 waves</text>
+<rect x="80.0" y="378" width="6" height="8" rx="2" fill="#7cc4ff"/>
+<rect x="88.0" y="378" width="6" height="8" rx="2" fill="#7cc4ff"/>
+<rect x="96.0" y="378" width="6" height="8" rx="2" fill="#7cc4ff"/>
+<rect x="104.0" y="378" width="6" height="8" rx="2" fill="#7cc4ff"/>
+<rect x="112.0" y="378" width="6" height="8" rx="2" fill="#171233"/>
+<rect x="120.0" y="378" width="6" height="8" rx="2" fill="#171233"/>
+<rect x="128.0" y="378" width="6" height="8" rx="2" fill="#171233"/>
+<rect x="136.0" y="378" width="6" height="8" rx="2" fill="#171233"/>
+<rect x="144.0" y="378" width="6" height="8" rx="2" fill="#171233"/>
+<rect x="152.0" y="378" width="6" height="8" rx="2" fill="#171233"/>
+<rect x="440.6666666666667" y="314" width="398.6666666666667" height="86" rx="11" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1" filter="url(#sh)"/>
+<text x="458.6666666666667" y="362" font-size="34" fill="#a3a8ff" font-weight="bold" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">1</text>
+<text x="490.6666666666667" y="348" font-size="15" fill="#ffffff" font-weight="bold">Medium</text>
+<text x="490.6666666666667" y="367" font-size="12" fill="#c8bdf2">7 waves</text>
+<rect x="490.6666666666667" y="378" width="6" height="8" rx="2" fill="#a3a8ff"/>
+<rect x="498.6666666666667" y="378" width="6" height="8" rx="2" fill="#a3a8ff"/>
+<rect x="506.6666666666667" y="378" width="6" height="8" rx="2" fill="#a3a8ff"/>
+<rect x="514.6666666666667" y="378" width="6" height="8" rx="2" fill="#a3a8ff"/>
+<rect x="522.6666666666667" y="378" width="6" height="8" rx="2" fill="#a3a8ff"/>
+<rect x="530.6666666666667" y="378" width="6" height="8" rx="2" fill="#a3a8ff"/>
+<rect x="538.6666666666667" y="378" width="6" height="8" rx="2" fill="#a3a8ff"/>
+<rect x="546.6666666666667" y="378" width="6" height="8" rx="2" fill="#171233"/>
+<rect x="554.6666666666667" y="378" width="6" height="8" rx="2" fill="#171233"/>
+<rect x="562.6666666666667" y="378" width="6" height="8" rx="2" fill="#171233"/>
+<rect x="851.3333333333334" y="314" width="398.6666666666667" height="86" rx="11" fill="url(#card)" stroke="#ff5a5f" stroke-opacity="1" filter="url(#sh)" stroke-width="2.5"/>
+<text x="869.3333333333334" y="362" font-size="34" fill="#ff5a5f" font-weight="bold" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">2</text>
+<text x="901.3333333333334" y="348" font-size="15" fill="#ffffff" font-weight="bold">Long</text>
+<text x="901.3333333333334" y="367" font-size="12" fill="#c8bdf2">10 waves</text>
+<rect x="901.3333333333334" y="378" width="6" height="8" rx="2" fill="#ff5a5f"/>
+<rect x="909.3333333333334" y="378" width="6" height="8" rx="2" fill="#ff5a5f"/>
+<rect x="917.3333333333334" y="378" width="6" height="8" rx="2" fill="#ff5a5f"/>
+<rect x="925.3333333333334" y="378" width="6" height="8" rx="2" fill="#ff5a5f"/>
+<rect x="933.3333333333334" y="378" width="6" height="8" rx="2" fill="#ff5a5f"/>
+<rect x="941.3333333333334" y="378" width="6" height="8" rx="2" fill="#ff5a5f"/>
+<rect x="949.3333333333334" y="378" width="6" height="8" rx="2" fill="#ff5a5f"/>
+<rect x="957.3333333333334" y="378" width="6" height="8" rx="2" fill="#ff5a5f"/>
+<rect x="965.3333333333334" y="378" width="6" height="8" rx="2" fill="#ff5a5f"/>
+<rect x="973.3333333333334" y="378" width="6" height="8" rx="2" fill="#ff5a5f"/>
+<rect x="1180.0" y="322" width="60" height="18" rx="9" fill="#ff5a5f"/>
+<text x="1210.0" y="335" font-size="10.5" fill="#120f26" font-weight="bold" text-anchor="middle">default</text>
+  </g>
+</svg>
