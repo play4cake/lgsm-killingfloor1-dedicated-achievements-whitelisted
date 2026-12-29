@@ -11,6 +11,14 @@
   <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="MIT">
 </p>
 
+<p align="center">
+  <img src="docs/badges/health-check.svg" alt="Health check of the game process">
+  <img src="docs/badges/auto-update.svg" alt="LinuxGSM updates the game on every start">
+  <img src="docs/badges/players.svg" alt="6 players by default">
+  <img src="docs/badges/one-env-file.svg" alt="All settings are in one .env file">
+  <img src="docs/badges/languages.svg" alt="Documentation in English and Russian">
+</p>
+
 <a id="contents"></a>
 
 ## 📖 Contents · Содержание
@@ -39,6 +47,14 @@ on Docker or Podman.
 The config is the one we play on with friends: 6 players, long game, 8 small mutators that add
 messages and stats. Copy, fill in `.env`, start.
 
+| | At a glance |
+| --- | --- |
+| 🎮 Game | Killing Floor 1, normal difficulty, 10 waves, 6 players and 2 spectators by default |
+| 🐳 Runs on | LinuxGSM image `gameserver:kf` with Docker compose, `docker run`, `podman run` or Podman Quadlet |
+| 🧩 Mods | 8 server mutators: chat messages, damage numbers, boss health and scoreboard |
+| ⚙️ You edit | one file, `.env`. `setup.sh` writes three game configs from it |
+| 💾 Needs | about 5 GB of disk, 1–2 GB of RAM and a Steam account for the download |
+
 <a id="en-what-you-get"></a>
 ## ✨ What you get
 
@@ -50,10 +66,16 @@ messages and stats. Copy, fill in `.env`, start.
 - 🩺 **Health check.** The container is marked unhealthy if the game process dies.
 - 🔒 **No secrets in git.** `.env` and `data/` are in `.gitignore`.
 
+<p align="center"><img src="docs/how-it-works.png" alt="How it works: setup.sh turns .env, the config templates and the mutators into the data folder, the LinuxGSM container runs the game from it, players connect over UDP 7707; below are the five steps of the first start" width="100%"></p>
+
 <a id="en-mutators"></a>
 ## 🧩 Mutators
 
 All of them are in [`mutators/`](mutators) together with their `.ini` settings.
+
+<p align="center"><img src="docs/mutators.png" alt="What the mutators show: chat messages about angry zeds, picked up guns, doors, zed kills and the health of the Patriarch, a damage scoreboard after the boss, damage numbers coloured from green to red" width="100%"></p>
+
+<p align="center"><sub>Message templates and colours are the real ones, player names and numbers are examples.</sub></p>
 
 | Mutator | What it does | Author | On Tripwire whitelist |
 | --- | --- | --- | --- |
@@ -64,7 +86,7 @@ All of them are in [`mutators/`](mutators) together with their `.ini` settings.
 | 📊 PatriarchScoreboard | After the boss: who dealt how much damage | unknown | not verified |
 | 😡 RgMsgMut | Says when a Scrake or Fleshpound gets angry and who did it | unknown | not verified |
 | 🔫 WeaponPickupMessage | Says who picked up which gun | unknown | not verified |
-| 🔢 ZedKillCount | After each wave: how many zeds each player killed | unknown | not verified |
+| 🔢 ZedKillCount | After each wave: how many zeds of each type the team killed | unknown | not verified |
 
 "Not verified" means we did not find these mutators on an official Tripwire list. KF1 counts
 perk progress and achievements only on whitelisted servers. Quick check: play a wave, leave,
@@ -100,6 +122,8 @@ When the download is done:
 sudo ./setup.sh           # puts our kfserver.ini and mutators in place again
 docker compose restart
 ```
+
+<p align="center"><img src="docs/terminal-setup.svg" alt="Animated terminal: setup.sh --dry-run shows the files and game settings, then setup.sh prepares the data folder and docker compose starts the server" width="100%"></p>
 
 Useful commands:
 
@@ -173,6 +197,8 @@ When the download is done, run `sudo ./setup.sh` again and `docker restart lgsm-
 | 🌐 `WEBADMIN_ENABLED`, `WEBADMIN_PORT` | False, 8075 | Web admin. To use it, also uncomment its port |
 | 📁 `DATA_DIR` | ./data | Where game files and configs live |
 
+<p align="center"><img src="docs/game-settings.png" alt="DIFFICULTY from 1 Beginner to 7 Hell on Earth, the default is 2 Normal; GAME_LENGTH 0, 1 or 2 for 4, 7 or 10 waves, the default is 2 Long" width="100%"></p>
+
 After you change `.env`, run `sudo ./setup.sh` and restart the container.
 `setup.sh` rewrites `kfserver.ini` every time, so keep your changes in `.env`
 or in `config/kfserver.ini.template`.
@@ -218,6 +244,14 @@ Our own files are under the [MIT license](LICENSE). Third-party files: [THIRD-PA
 Настройки те же, что на нашем сервере для друзей: 6 игроков, длинная игра, 8 небольших мутаторов
 с сообщениями и статистикой. Скопировал, заполнил `.env`, запустил.
 
+| | Коротко |
+| --- | --- |
+| 🎮 Игра | Killing Floor 1, по умолчанию нормальная сложность, 10 волн, 6 игроков и 2 зрителя |
+| 🐳 Где работает | образ LinuxGSM `gameserver:kf`: Docker compose, `docker run`, `podman run` или Podman Quadlet |
+| 🧩 Моды | 8 серверных мутаторов: сообщения в чате, цифры урона, здоровье босса и таблица урона |
+| ⚙️ Что править | один файл `.env`. Из него `setup.sh` пишет три конфига игры |
+| 💾 Что нужно | около 5 ГБ на диске, 1–2 ГБ памяти и аккаунт Steam для скачивания |
+
 <a id="ru-what-you-get"></a>
 ## ✨ Что внутри
 
@@ -229,10 +263,16 @@ Our own files are under the [MIT license](LICENSE). Third-party files: [THIRD-PA
 - 🩺 **Проверка здоровья.** Если процесс игры упал, контейнер станет unhealthy.
 - 🔒 **Секреты не попадают в git.** `.env` и `data/` в `.gitignore`.
 
+<p align="center"><img src="docs/how-it-works.png" alt="Как устроено: setup.sh собирает папку данных из .env, шаблонов конфигов и мутаторов, контейнер LinuxGSM запускает из неё игру, игроки подключаются по UDP 7707; внизу пять шагов первого запуска" width="100%"></p>
+
 <a id="ru-mutators"></a>
 ## 🧩 Мутаторы
 
 Все лежат в [`mutators/`](mutators) вместе с настройками `.ini`.
+
+<p align="center"><img src="docs/mutators.png" alt="Что показывают мутаторы: сообщения в чате о разозлённых зедах, подобранном оружии, дверях, убитых зедах и здоровье Патриарха, таблица урона после босса, цифры урона от зелёного до красного" width="100%"></p>
+
+<p align="center"><sub>Шаблоны и цвета сообщений настоящие, ники и числа для примера.</sub></p>
 
 | Мутатор | Что делает | Автор | В белом списке Tripwire |
 | --- | --- | --- | --- |
@@ -243,7 +283,7 @@ Our own files are under the [MIT license](LICENSE). Third-party files: [THIRD-PA
 | 📊 PatriarchScoreboard | После босса: кто сколько урона нанёс | неизвестен | не проверено |
 | 😡 RgMsgMut | Пишет, кто разозлил Скрейка или Флешпаунда | неизвестен | не проверено |
 | 🔫 WeaponPickupMessage | Пишет, кто какое оружие подобрал | неизвестен | не проверено |
-| 🔢 ZedKillCount | После каждой волны: сколько зедов убил каждый | неизвестен | не проверено |
+| 🔢 ZedKillCount | После каждой волны: сколько зедов каждого типа убила команда | неизвестен | не проверено |
 
 «Не проверено» значит, что мы не нашли эти мутаторы в официальном списке Tripwire. Перки
 и достижения в KF1 засчитываются только на серверах из белого списка. Простая проверка: сыграй
@@ -279,6 +319,8 @@ docker compose logs -f    # при первом запуске скачивае�
 sudo ./setup.sh           # ещё раз кладёт наш kfserver.ini и мутаторы
 docker compose restart
 ```
+
+<p align="center"><img src="docs/terminal-setup.svg" alt="Анимированный терминал: setup.sh --dry-run показывает файлы и настройки игры, потом setup.sh готовит папку данных, а docker compose запускает сервер" width="100%"></p>
 
 Полезные команды:
 
@@ -351,6 +393,8 @@ docker run -d --name lgsm-killingfloor --restart unless-stopped \
 | 🔌 `GAMESPY_PORT`, `STEAM_PORT`, `MASTER_PORT` | 7717, 20560, 28852 | Список серверов и Steam |
 | 🌐 `WEBADMIN_ENABLED`, `WEBADMIN_PORT` | False, 8075 | Веб-админка. Чтобы включить, раскомментируй и её порт |
 | 📁 `DATA_DIR` | ./data | Где лежат файлы игры и конфиги |
+
+<p align="center"><img src="docs/game-settings.png" alt="DIFFICULTY от 1 (новичок) до 7 (ад на земле), по умолчанию 2; GAME_LENGTH 0, 1 или 2 — 4, 7 или 10 волн, по умолчанию 2" width="100%"></p>
 
 После правки `.env` запусти `sudo ./setup.sh` и перезапусти контейнер.
 `setup.sh` каждый раз перезаписывает `kfserver.ini`, поэтому свои изменения держи в `.env`

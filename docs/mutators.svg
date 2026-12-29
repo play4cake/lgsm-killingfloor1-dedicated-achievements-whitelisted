@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="694" viewBox="0 0 1280 694">
+  <!-- Messages of the mutators. Templates and colours: mutators/*.ini and the defaults inside mutators/*.u. Player names and numbers are made up -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#120f26"/><stop offset="0.6" stop-color="#1a1538"/><stop offset="1" stop-color="#241d4d"/></linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2157"/><stop offset="1" stop-color="#211a47"/></linearGradient>
+    <linearGradient id="blk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#30276a"/><stop offset="1" stop-color="#2a2159"/></linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2159"/><stop offset="1" stop-color="#231b4a"/></linearGradient>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff5a5f"/><stop offset="1" stop-color="#b3202a"/></linearGradient>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.2" fill="#b9a8ff" opacity="0.12"/></pattern>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000000" flood-opacity="0.45"/></filter>
+    <linearGradient id="dmg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#50ff50"/><stop offset="0.1667" stop-color="#50ff50"/><stop offset="0.5" stop-color="#ffff50"/><stop offset="0.8333" stop-color="#ff5050"/><stop offset="1" stop-color="#ff5050"/></linearGradient>
+  </defs>
+  <rect width="1280" height="694" rx="16" fill="url(#bg)"/>
+  <rect width="1280" height="694" rx="16" fill="url(#dots)"/>
+  <g font-family="DejaVu Sans, Noto Sans, sans-serif" fill="#f1eeff">
+<text x="40" y="48" font-size="26" fill="#ffffff" font-weight="bold">What the mutators show</text>
+<rect x="40" y="58" width="120" height="3" rx="1.5" fill="url(#hdr)"/>
+<text x="40" y="84" font-size="14" fill="#a99be0">message templates and colours are the real ones from mutators/ · player names and numbers are examples</text>
+<rect x="30" y="104" width="770" height="560" rx="13" fill="url(#card)" stroke="#ff5a5f" stroke-opacity="0.85" filter="url(#sh)"/>
+<text x="48" y="138" font-size="20" fill="#c8bdf2"><tspan font-family="Noto Color Emoji, sans-serif">💬</tspan></text>
+<text x="82" y="136" font-size="17" fill="#ffffff" font-weight="bold">In the chat</text>
+<text x="82" y="155" font-size="12" fill="#a99be0">sent to every player</text>
+<text x="50" y="188" font-size="12.5" fill="#c8bdf2"><tspan fill="#ffffff" font-weight="bold">RgMsgMut</tspan>  <tspan fill="#a99be0">a Scrake or Fleshpound gets angry</tspan></text>
+<rect x="48" y="196" width="734" height="34" rx="8" fill="#0f0c1f" stroke="#3a3170" stroke-opacity="1"/>
+<text x="62" y="215" font-size="12.5" fill="#ffffff"><tspan fill="#3d9be0">Rook</tspan>_---&gt;_<tspan fill="#ff5252">Scrake</tspan>_due_<tspan fill="#33d033">Hunting Shotgun</tspan></text>
+<text x="50" y="265" font-size="12.5" fill="#c8bdf2"><tspan fill="#ffffff" font-weight="bold">WeaponPickupMessage</tspan>  <tspan fill="#a99be0">somebody picks up a gun</tspan></text>
+<rect x="48" y="273" width="734" height="34" rx="8" fill="#0f0c1f" stroke="#3a3170" stroke-opacity="1"/>
+<text x="62" y="292" font-size="12.5" fill="#ffffff"><tspan fill="#33b533">Medic_Mia</tspan>_-&gt;_<tspan fill="#ff4d4d">Crossbow</tspan></text>
+<text x="50" y="342" font-size="12.5" fill="#c8bdf2"><tspan fill="#ffffff" font-weight="bold">KFDoorMessagesV3</tspan>  <tspan fill="#a99be0">a frag grenade hits a door</tspan></text>
+<rect x="48" y="350" width="734" height="54" rx="8" fill="#0f0c1f" stroke="#3a3170" stroke-opacity="1"/>
+<text x="62" y="369" font-size="12.5" fill="#ffffff">Player Rook threw a frag grenade at a door!</text>
+<text x="62" y="389" font-size="12.5" fill="#ffffff">Player Rook broke the door with a frag grenade!</text>
+<text x="50" y="439" font-size="12.5" fill="#c8bdf2"><tspan fill="#ffffff" font-weight="bold">ZedKillCount</tspan>  <tspan fill="#a99be0">after every wave: kills by type of zed, last wave and (total)</tspan></text>
+<rect x="48" y="447" width="734" height="74" rx="8" fill="#0f0c1f" stroke="#3a3170" stroke-opacity="1"/>
+<text x="62" y="466" font-size="12.5" fill="#ffffff">zeds: - Total -&gt; <tspan fill="#00ff00">64</tspan> &lt;- (212) - Fleshpound -&gt; <tspan fill="#00ff00">1</tspan> &lt;- (1) - Scrake -&gt; <tspan fill="#00ff00">2</tspan> &lt;- (3)</text>
+<text x="62" y="486" font-size="12.5" fill="#ffffff">- Husk -&gt; <tspan fill="#00ff00">4</tspan> &lt;- (9) - Siren -&gt; <tspan fill="#00ff00">3</tspan> &lt;- (8) - Bloat -&gt; <tspan fill="#00ff00">5</tspan> &lt;- (17) - Gorefast -&gt; <tspan fill="#00ff00">11</tspan> &lt;- (38)</text>
+<text x="62" y="506" font-size="12.5" fill="#ffffff">- Stalker -&gt; <tspan fill="#00ff00">8</tspan> &lt;- (29) - Crawler -&gt; <tspan fill="#00ff00">9</tspan> &lt;- (31) - Clot -&gt; <tspan fill="#00ff00">21</tspan> &lt;- (76)</text>
+<text x="50" y="556" font-size="12.5" fill="#c8bdf2"><tspan fill="#ffffff" font-weight="bold">PatriarchHealth</tspan>  <tspan fill="#a99be0">while the boss is alive, when the number changes</tspan></text>
+<rect x="48" y="564" width="734" height="54" rx="8" fill="#0f0c1f" stroke="#3a3170" stroke-opacity="1"/>
+<text x="62" y="583" font-size="12.5" fill="#ffffff">PatriarchHealth <tspan fill="#ff4d4d">3.120</tspan>/<tspan fill="#ff4d4d">5.000</tspan> (62.40%)</text>
+<text x="62" y="603" font-size="12.5" fill="#ffffff">PatriarchHealth <tspan fill="#ff4d4d">1.850</tspan>/<tspan fill="#ff4d4d">5.000</tspan> (37.00%)</text>
+<rect x="824" y="104" width="426" height="250" rx="13" fill="url(#card)" stroke="#ffb84d" stroke-opacity="0.85" filter="url(#sh)"/>
+<text x="842" y="138" font-size="20" fill="#c8bdf2"><tspan font-family="Noto Color Emoji, sans-serif">📊</tspan></text>
+<text x="876" y="136" font-size="17" fill="#ffffff" font-weight="bold">In the middle of the screen</text>
+<text x="876" y="155" font-size="12" fill="#a99be0">PatriarchScoreboard · after the boss is killed</text>
+<rect x="842" y="176" width="390" height="160" rx="8" fill="#0f0c1f" stroke="#3a3170" stroke-opacity="1"/>
+<text x="1037" y="212" font-size="15" fill="#ffffff" font-weight="bold" text-anchor="middle"><tspan fill="#ff4d4d">5,000</tspan>_damage_dealt:</text>
+<text x="1037" y="238" font-size="13" fill="#ffffff" text-anchor="middle"><tspan fill="#00ff00">Rook</tspan> <tspan fill="#ff4d4d">2,105</tspan> <tspan fill="#00ff00">(</tspan><tspan fill="#ff4d4d">42.10%</tspan><tspan fill="#00ff00">)</tspan>  <tspan fill="#00ff00">Medic_Mia</tspan> <tspan fill="#ff4d4d">1,240</tspan> <tspan fill="#00ff00">(</tspan><tspan fill="#ff4d4d">24.80%</tspan><tspan fill="#00ff00">)</tspan></text>
+<text x="1037" y="264" font-size="13" fill="#ffffff" text-anchor="middle"><tspan fill="#00ff00">Tanker</tspan> <tspan fill="#ff4d4d">980</tspan> <tspan fill="#00ff00">(</tspan><tspan fill="#ff4d4d">19.60%</tspan><tspan fill="#00ff00">)</tspan>  <tspan fill="#00ff00">Bolt</tspan> <tspan fill="#ff4d4d">675</tspan> <tspan fill="#00ff00">(</tspan><tspan fill="#ff4d4d">13.50%</tspan><tspan fill="#00ff00">)</tspan></text>
+<text x="1037" y="300" font-size="12" fill="#a99be0" text-anchor="middle">who dealt how much, best first, two per line</text>
+<text x="1037" y="319" font-size="12" fill="#a99be0" text-anchor="middle">if the squad dies: the same list in the chat</text>
+<rect x="824" y="372" width="426" height="170" rx="13" fill="url(#card)" stroke="#7cc4ff" stroke-opacity="0.85" filter="url(#sh)"/>
+<text x="842" y="406" font-size="20" fill="#c8bdf2"><tspan font-family="Noto Color Emoji, sans-serif">💥</tspan></text>
+<text x="876" y="404" font-size="17" fill="#ffffff" font-weight="bold">Over the zed</text>
+<text x="876" y="423" font-size="12" fill="#a99be0">KFDamagePopup · colour by damage</text>
+<rect x="850" y="478" width="374" height="12" rx="6" fill="url(#dmg)"/>
+<text x="879.92" y="466" font-size="17" fill="#50ff50" font-weight="bold" text-anchor="middle">12</text>
+<text x="969.6800000000001" y="466" font-size="17" fill="#a0ff50" font-weight="bold" text-anchor="middle">48</text>
+<text x="1037.0" y="466" font-size="17" fill="#ffff50" font-weight="bold" text-anchor="middle">75</text>
+<text x="1094.3466666666666" y="466" font-size="17" fill="#ffae50" font-weight="bold" text-anchor="middle">98</text>
+<text x="1199.0666666666666" y="466" font-size="17" fill="#ff5050" font-weight="bold" text-anchor="middle">140</text>
+<text x="850.0" y="512" font-size="11.5" fill="#a99be0" text-anchor="middle">0</text>
+<text x="912.3333333333334" y="512" font-size="11.5" fill="#a99be0" text-anchor="middle">25</text>
+<text x="1037.0" y="512" font-size="11.5" fill="#a99be0" text-anchor="middle">75</text>
+<text x="1161.6666666666667" y="512" font-size="11.5" fill="#a99be0" text-anchor="middle">125</text>
+<text x="1224" y="512" font-size="11.5" fill="#a99be0" text-anchor="middle">150+</text>
+<rect x="824" y="560" width="426" height="104" rx="13" fill="url(#card)" stroke="#c49bff" stroke-opacity="0.85" filter="url(#sh)"/>
+<text x="842" y="594" font-size="20" fill="#c8bdf2"><tspan font-family="Noto Color Emoji, sans-serif">👻</tspan></text>
+<text x="876" y="592" font-size="17" fill="#ffffff" font-weight="bold">In the game world</text>
+<text x="876" y="611" font-size="12" fill="#a99be0">MutVisibleSpecsX</text>
+<text x="844" y="640" font-size="12.5" fill="#c8bdf2">Spectators and dead players are visible to everybody.</text>
+  </g>
+</svg>

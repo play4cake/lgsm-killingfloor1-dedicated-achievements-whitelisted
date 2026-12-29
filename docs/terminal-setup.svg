@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="715" viewBox="0 0 980 715">
+  <!-- Animated terminal: output of setup.sh with the default .env. With prefers-reduced-motion everything is shown at once (the PNG is rendered that way) -->
+  <style>
+    .s { animation-duration: 14s; animation-timing-function: steps(1, end); animation-iteration-count: infinite; animation-fill-mode: both; }
+    .s1 { animation-name: k1; }
+    .s2 { animation-name: k2; }
+    .s3 { animation-name: k3; }
+    .s4 { animation-name: k4; }
+    .s5 { animation-name: k5; }
+    .s6 { animation-name: k6; }
+    .s7 { animation-name: k7; }
+    .s8 { animation-name: k8; }
+    @keyframes k1 { 0% { opacity: 0; } 3% { opacity: 1; } 97% { opacity: 0; } }
+    @keyframes k2 { 0% { opacity: 0; } 14% { opacity: 1; } 97% { opacity: 0; } }
+    @keyframes k3 { 0% { opacity: 0; } 25% { opacity: 1; } 97% { opacity: 0; } }
+    @keyframes k4 { 0% { opacity: 0; } 36% { opacity: 1; } 97% { opacity: 0; } }
+    @keyframes k5 { 0% { opacity: 0; } 46% { opacity: 1; } 97% { opacity: 0; } }
+    @keyframes k6 { 0% { opacity: 0; } 57% { opacity: 1; } 97% { opacity: 0; } }
+    @keyframes k7 { 0% { opacity: 0; } 68% { opacity: 1; } 97% { opacity: 0; } }
+    @keyframes k8 { 0% { opacity: 0; } 79% { opacity: 1; } 97% { opacity: 0; } }
+    .blink { animation: blink 1s steps(1, end) infinite; }
+    @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .s, .blink { animation: none !important; opacity: 1 !important; } }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#120f26"/><stop offset="0.6" stop-color="#1a1538"/><stop offset="1" stop-color="#241d4d"/></linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2157"/><stop offset="1" stop-color="#211a47"/></linearGradient>
+    <linearGradient id="blk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#30276a"/><stop offset="1" stop-color="#2a2159"/></linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2159"/><stop offset="1" stop-color="#231b4a"/></linearGradient>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff5a5f"/><stop offset="1" stop-color="#b3202a"/></linearGradient>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.2" fill="#b9a8ff" opacity="0.12"/></pattern>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000000" flood-opacity="0.45"/></filter>
+    
+  </defs>
+  <rect width="980" height="715" rx="16" fill="url(#bg)"/>
+  <rect width="980" height="715" rx="16" fill="url(#dots)"/>
+  <g font-family="DejaVu Sans, Noto Sans, sans-serif" fill="#f1eeff">
+<rect x="12" y="12" width="956" height="691" rx="12" fill="#0d0b1c" stroke="#ff5a5f" stroke-opacity="0.45" filter="url(#sh)"/>
+<path d="M12 24 A12 12 0 0 1 24 12 H956 A12 12 0 0 1 968 24 V46 H12 Z" fill="url(#bar)"/><rect x="12" y="45" width="956" height="2" fill="url(#hdr)" opacity="0.8"/>
+<circle cx="34" cy="29" r="6" fill="#ff6f7d"/><circle cx="54" cy="29" r="6" fill="#ffb84d"/><circle cx="74" cy="29" r="6" fill="#5ee6a0"/>
+<text x="490.0" y="34" font-size="13" fill="#c8bdf2" text-anchor="middle">server-1 — Killing Floor 1: look first, then prepare, start and check</text>
+<g class="s s1">
+<text x="26" y="74" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve"><tspan fill="#5ee6a0">$</tspan> ./setup.sh --dry-run</text>
+</g>
+<g class="s s2">
+<text x="26" y="93" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">==&gt; Dry run. Nothing is written. Target: /opt/kf1/data</text>
+<text x="26" y="112" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">  /opt/kf1/data/config-lgsm/kfserver/common.cfg     (15 lines)</text>
+<text x="26" y="131" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">  /opt/kf1/data/config-lgsm/kfserver/kfserver.cfg   (14 lines)</text>
+<text x="26" y="150" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">  /opt/kf1/data/serverfiles/System/kfserver.ini (939 lines)</text>
+<text x="26" y="169" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">  /opt/kf1/data/serverfiles/System/ &lt;- <tspan fill="#7cc4ff">23 mutator files</tspan></text>
+</g>
+<g class="s s3">
+<text x="26" y="188" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">==&gt; Game settings that will be used:</text>
+<text x="26" y="207" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">  Port=7707</text>
+<text x="26" y="226" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">  ServerName=My Killing Floor Server</text>
+<text x="26" y="245" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">  bEnabled=False</text>
+<text x="26" y="264" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">  ListenPort=8075</text>
+<text x="26" y="283" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">  MaxSpectators=2</text>
+<text x="26" y="302" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">  MaxPlayers=6</text>
+<text x="26" y="321" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">  GameDifficulty=2</text>
+<text x="26" y="340" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">  KFGameLength=2</text>
+<text x="26" y="359" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">  defaultmap="KF-BioticsLab.rom"</text>
+<text x="26" y="378" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">  maxplayers="6"</text>
+</g>
+<g class="s s4">
+<text x="26" y="407" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve"><tspan fill="#5ee6a0">$</tspan> sudo ./setup.sh</text>
+</g>
+<g class="s s5">
+<text x="26" y="426" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">==&gt; Preparing /opt/kf1/data</text>
+<text x="26" y="445" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">==&gt; Writing LinuxGSM configs</text>
+<text x="26" y="464" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">==&gt; Copying 23 mutator files to serverfiles/System</text>
+<text x="26" y="483" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">==&gt; Writing kfserver.ini</text>
+<text x="26" y="502" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">==&gt; Done. Next steps:</text>
+<text x="26" y="521" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">  Docker:  docker compose up -d &amp;&amp; docker compose logs -f</text>
+<text x="26" y="540" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">  Podman:  sudo ./setup.sh --install-quadlet &amp;&amp; sudo systemctl start lgsm-killingfloor</text>
+<text x="26" y="559" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">  The first start downloads the game (a few GB). When it is done, run ./setup.sh</text>
+<text x="26" y="578" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">  once more and restart the container, so our kfserver.ini and mutators are in place.</text>
+</g>
+<g class="s s6">
+<text x="26" y="607" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve"><tspan fill="#5ee6a0">$</tspan> docker compose up -d</text>
+<text x="26" y="626" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve"><tspan fill="#5ee6a0">$</tspan> docker compose logs -f    <tspan fill="#6f6699"># the first start downloads the game, wait for it</tspan></text>
+</g>
+<g class="s s7">
+<text x="26" y="655" font-size="13" fill="#e6e1ff" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve"><tspan fill="#5ee6a0">$</tspan> sudo ./setup.sh &amp;&amp; docker compose restart</text>
+</g>
+<g class="s s8"><text x="26" y="674" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" font-size="13" fill="#5ee6a0">$</text><rect class="blink" x="42" y="663" width="8" height="15" fill="#e6e1ff"/></g>
+  </g>
+</svg>
