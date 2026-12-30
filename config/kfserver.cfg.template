@@ -1,14 +1,16 @@
-# LinuxGSM settings for the kfserver instance. Written by setup.sh from .env, do not edit here.
-# Docs: https://docs.linuxgsm.com/configuration/start-parameters
+# EN: LinuxGSM settings for the kfserver instance. Written by setup.sh from .env, do not edit here.
+#   Docs: https://docs.linuxgsm.com/configuration/start-parameters
+# RU: Настройки LinuxGSM для экземпляра kfserver. Записывает setup.sh из .env, здесь не правьте.
+#   Документация: https://docs.linuxgsm.com/configuration/start-parameters
 
-## Listen on all addresses (the container is behind Docker/Podman NAT)
+## Listen on all addresses (the container is behind Docker/Podman NAT) · Слушать на всех адресах (контейнер стоит за NAT от Docker/Podman)
 ip="0.0.0.0"
 displayip=""
 
-## First map, player limit and mutator preset
+## First map, player limit and mutator preset · Первая карта, предел игроков и набор мутаторов
 defaultmap="{{DEFAULT_MAP}}.rom"
 maxplayers="{{MAX_PLAYERS}}"
 mutators="{{MUTATORS}}"
 
-## Start line. VACSecured=true keeps the server VAC secured.
+## Start line. VACSecured=true keeps the server VAC secured. · Строка запуска. С VACSecured=true сервер остаётся под защитой VAC.
 startparameters="server ${defaultmap}?game=KFmod.KFGameType?VACSecured=true?MaxPlayers=${maxplayers}?mutator=${mutators} -nohomedir ini=${servercfg} log=${gamelog}"
