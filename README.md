@@ -110,27 +110,36 @@ whitelist. If perks stop counting, remove it from `MUTATORS` in `.env` first.
 git clone https://github.com/play4cake/lgsm-killingfloor1-dedicated-achievements-whitelisted.git kf1
 cd kf1
 cp .env.example .env
-nano .env                 # Steam login, server name, admin password
-sudo ./setup.sh           # prepares ./data
+nano .env
+sudo ./setup.sh
 docker compose up -d
-docker compose logs -f    # the first start downloads the game, wait for it
+docker compose logs -f
 ```
+
+- In `.env` fill in the Steam login, the server name and the admin password.
+- `setup.sh` prepares `./data`.
+- `docker compose logs -f` shows the log. The first start downloads the game, wait for it.
 
 When the download is done:
 
 ```bash
-sudo ./setup.sh           # puts our kfserver.ini and mutators in place again
+sudo ./setup.sh
 docker compose restart
 ```
+
+This time `setup.sh` puts our `kfserver.ini` and mutators in place again.
 
 <p align="center"><img src="docs/terminal-setup.svg" alt="Animated terminal: setup.sh --dry-run shows the files and game settings, then setup.sh prepares the data folder and docker compose starts the server" width="100%"></p>
 
 Useful commands:
 
 ```bash
-docker exec -it -u linuxgsm lgsm-killingfloor ./kfserver details   # status, ports, settings
-docker exec -it -u linuxgsm lgsm-killingfloor ./kfserver console   # live console (Ctrl+B, D to leave)
+docker exec -it -u linuxgsm lgsm-killingfloor ./kfserver details
+docker exec -it -u linuxgsm lgsm-killingfloor ./kfserver console
 ```
+
+- `details`: status, ports, settings.
+- `console`: live console. Leave it with Ctrl+B, then D.
 
 <a id="en-podman-quadlet"></a>
 ## 🦭 Podman (Quadlet)
@@ -145,6 +154,13 @@ journalctl -u lgsm-killingfloor -f
 `--install-quadlet` writes `/etc/containers/systemd/lgsm-killingfloor.container` with your ports
 and data path. The server starts on boot.
 
+When the download is done, put our `kfserver.ini` and mutators in place again and restart:
+
+```bash
+sudo ./setup.sh
+sudo systemctl restart lgsm-killingfloor
+```
+
 Want to see what will be written first? Run `./setup.sh --dry-run`.
 
 <a id="en-without-compose"></a>
@@ -152,11 +168,11 @@ Want to see what will be written first? Run `./setup.sh --dry-run`.
 
 `podman compose up -d` works with the same `compose.yaml` (Podman needs `podman-compose` or the Docker compose plugin for that).
 
-No compose at all? This is the same container in one command. `.env` and `setup.sh` stay as they are, and the first line loads `.env` into your shell:
+No compose at all? This is the same container in one command. `.env` and `setup.sh` stay as they are:
 
 ```bash
-sudo ./setup.sh           # prepares ./data, as above
-set -a; . ./.env; set +a      # the same .env as for compose
+sudo ./setup.sh
+set -a; . ./.env; set +a
 docker run -d --name lgsm-killingfloor --restart unless-stopped \
   --security-opt seccomp=unconfined \
   -p "$GAME_PORT:$GAME_PORT/udp" -p "$QUERY_PORT:$QUERY_PORT/udp" \
@@ -168,6 +184,9 @@ docker run -d --name lgsm-killingfloor --restart unless-stopped \
   --log-opt max-size=2m --log-opt max-file=5 \
   docker.io/gameservermanagers/gameserver:kf
 ```
+
+- `setup.sh` prepares `./data`, as above.
+- `set -a; . ./.env; set +a` loads the same `.env` that compose uses into your shell.
 
 When the download is done, run `sudo ./setup.sh` again and `docker restart lgsm-killingfloor`, as above. Web admin: add `-p "$WEBADMIN_PORT:$WEBADMIN_PORT/tcp"`.
 
@@ -307,27 +326,36 @@ Our own files are under the [MIT license](LICENSE). Third-party files: [THIRD-PA
 git clone https://github.com/play4cake/lgsm-killingfloor1-dedicated-achievements-whitelisted.git kf1
 cd kf1
 cp .env.example .env
-nano .env                 # логин Steam, название сервера, пароль админа
-sudo ./setup.sh           # готовит ./data
+nano .env
+sudo ./setup.sh
 docker compose up -d
-docker compose logs -f    # при первом запуске скачивается игра, дождись
+docker compose logs -f
 ```
+
+- В `.env` впиши логин Steam, название сервера и пароль админа.
+- `setup.sh` готовит `./data`.
+- `docker compose logs -f` показывает лог. При первом запуске скачивается игра, дождись.
 
 Когда игра скачалась:
 
 ```bash
-sudo ./setup.sh           # ещё раз кладёт наш kfserver.ini и мутаторы
+sudo ./setup.sh
 docker compose restart
 ```
+
+Здесь `setup.sh` ещё раз кладёт на место наш `kfserver.ini` и мутаторы.
 
 <p align="center"><img src="docs/terminal-setup.svg" alt="Анимированный терминал: setup.sh --dry-run показывает файлы и настройки игры, потом setup.sh готовит папку данных, а docker compose запускает сервер" width="100%"></p>
 
 Полезные команды:
 
 ```bash
-docker exec -it -u linuxgsm lgsm-killingfloor ./kfserver details   # состояние, порты, настройки
-docker exec -it -u linuxgsm lgsm-killingfloor ./kfserver console   # консоль (выход: Ctrl+B, потом D)
+docker exec -it -u linuxgsm lgsm-killingfloor ./kfserver details
+docker exec -it -u linuxgsm lgsm-killingfloor ./kfserver console
 ```
+
+- `details`: состояние, порты, настройки.
+- `console`: консоль сервера. Выход: Ctrl+B, потом D.
 
 <a id="ru-podman-quadlet"></a>
 ## 🦭 Podman (Quadlet)
@@ -342,6 +370,13 @@ journalctl -u lgsm-killingfloor -f
 `--install-quadlet` создаёт `/etc/containers/systemd/lgsm-killingfloor.container` с твоими портами
 и путём к данным. Сервер будет стартовать вместе с системой.
 
+Когда игра скачалась, ещё раз положи наш `kfserver.ini` и мутаторы и перезапусти сервер:
+
+```bash
+sudo ./setup.sh
+sudo systemctl restart lgsm-killingfloor
+```
+
 Хочешь сначала посмотреть, что будет записано? Запусти `./setup.sh --dry-run`.
 
 <a id="ru-without-compose"></a>
@@ -349,11 +384,11 @@ journalctl -u lgsm-killingfloor -f
 
 `podman compose up -d` работает с тем же `compose.yaml` (Podman'у для этого нужен `podman-compose` или плагин Docker compose).
 
-Совсем без compose? Это тот же контейнер одной командой. `.env` и `setup.sh` остаются как есть, а первая строка загружает `.env` в твою оболочку:
+Совсем без compose? Это тот же контейнер одной командой. `.env` и `setup.sh` остаются как есть:
 
 ```bash
-sudo ./setup.sh           # подготовит ./data, как выше
-set -a; . ./.env; set +a      # тот же .env, что и для compose
+sudo ./setup.sh
+set -a; . ./.env; set +a
 docker run -d --name lgsm-killingfloor --restart unless-stopped \
   --security-opt seccomp=unconfined \
   -p "$GAME_PORT:$GAME_PORT/udp" -p "$QUERY_PORT:$QUERY_PORT/udp" \
@@ -365,6 +400,9 @@ docker run -d --name lgsm-killingfloor --restart unless-stopped \
   --log-opt max-size=2m --log-opt max-file=5 \
   docker.io/gameservermanagers/gameserver:kf
 ```
+
+- `setup.sh` готовит `./data`, как выше.
+- `set -a; . ./.env; set +a` загружает в твою оболочку тот же `.env`, что и для compose.
 
 Когда загрузка закончится, ещё раз `sudo ./setup.sh` и `docker restart lgsm-killingfloor`, как выше. Веб-админка: добавь `-p "$WEBADMIN_PORT:$WEBADMIN_PORT/tcp"`.
 
@@ -394,7 +432,7 @@ docker run -d --name lgsm-killingfloor --restart unless-stopped \
 | 🌐 `WEBADMIN_ENABLED`, `WEBADMIN_PORT` | False, 8075 | Веб-админка. Чтобы включить, раскомментируй и её порт |
 | 📁 `DATA_DIR` | ./data | Где лежат файлы игры и конфиги |
 
-<p align="center"><img src="docs/game-settings.png" alt="DIFFICULTY от 1 (новичок) до 7 (ад на земле), по умолчанию 2; GAME_LENGTH 0, 1 или 2 — 4, 7 или 10 волн, по умолчанию 2" width="100%"></p>
+<p align="center"><img src="docs/game-settings.png" alt="DIFFICULTY от 1 (новичок) до 7 (ад на земле), по умолчанию 2; GAME_LENGTH 0, 1 или 2: 4, 7 или 10 волн, по умолчанию 2" width="100%"></p>
 
 После правки `.env` запусти `sudo ./setup.sh` и перезапусти контейнер.
 `setup.sh` каждый раз перезаписывает `kfserver.ini`, поэтому свои изменения держи в `.env`
