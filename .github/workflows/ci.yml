@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: ShellCheck
+        run: shellcheck -S warning setup.sh tools/*.sh
+      - name: The compose file is valid
+        run: |
+          cp .env.example .env
+          docker compose config -q
+      - name: setup.sh --dry-run with the example settings
+        run: |
+          sed -i "s/^STEAM_USER=.*/STEAM_USER='user'/; s/^STEAM_PASS=.*/STEAM_PASS='pass'/" .env
+          bash setup.sh --dry-run | tee "$RUNNER_TEMP/out.txt"
+          if grep -nE "@[A-Z_]+@|\{\{[A-Z_]+\}\}" "$RUNNER_TEMP/out.txt"; then echo "a setting was not filled in" >&2; exit 1; fi
+          test ! -e data
+      - name: Secrets audit
+        run: bash tools/audit.sh
