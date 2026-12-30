@@ -1,15 +1,26 @@
 #!/usr/bin/env bash
-# Prepares the data folder for the LinuxGSM Killing Floor 1 container:
-#   - writes LinuxGSM configs (common.cfg, kfserver.cfg) from .env
-#   - copies the mutator preset into serverfiles/System
-#   - writes kfserver.ini (the game config) from config/kfserver.ini.template
-# Safe to run again: it rewrites the same files with values from .env.
+# EN: Prepares the data folder for the LinuxGSM Killing Floor 1 container:
+#     - writes LinuxGSM configs (common.cfg, kfserver.cfg) from .env
+#     - copies the mutator preset into serverfiles/System
+#     - writes kfserver.ini (the game config) from config/kfserver.ini.template
+#   Safe to run again: it rewrites the same files with values from .env.
 #
-# Usage:
-#   ./setup.sh                    prepare ./data (or DATA_DIR from .env)
-#   ./setup.sh --dry-run          show what would be written, change nothing
-#   sudo ./setup.sh --install-quadlet
-#                                 also install the Podman Quadlet unit
+#   Usage:
+#     ./setup.sh                    prepare ./data (or DATA_DIR from .env)
+#     ./setup.sh --dry-run          show what would be written, change nothing
+#     sudo ./setup.sh --install-quadlet
+#                                   also install the Podman Quadlet unit
+# RU: Готовит папку данных для контейнера LinuxGSM с Killing Floor 1:
+#     - записывает конфиги LinuxGSM (common.cfg, kfserver.cfg) из .env
+#     - копирует набор мутаторов в serverfiles/System
+#     - записывает kfserver.ini (конфиг игры) из config/kfserver.ini.template
+#   Можно запускать повторно: те же файлы перезаписываются значениями из .env.
+#
+#   Запуск:
+#     ./setup.sh                    подготовить ./data (или DATA_DIR из .env)
+#     ./setup.sh --dry-run          показать, что будет записано, ничего не менять
+#     sudo ./setup.sh --install-quadlet
+#                                   ещё и установить юнит Podman Quadlet
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
 
@@ -19,7 +30,10 @@ for arg in "$@"; do
   case "$arg" in
     --dry-run) DRY_RUN=1 ;;
     --install-quadlet) INSTALL_QUADLET=1 ;;
-    -h|--help) sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help)
+      case ${LC_ALL:-${LC_MESSAGES:-${LANG:-}}} in ru*) l=RU ;; *) l=EN ;; esac
+      awk -v l="$l:" 'NR > 1 && !/^#/ {exit} /^# (EN|RU): / {on = $2 == l; sub(/(EN|RU): /, "")} on {sub(/^# ?/, ""); print}' "$0"
+      exit 0 ;;
     *) echo "Unknown option: $arg (try --help)" >&2; exit 2 ;;
   esac
 done
@@ -33,13 +47,14 @@ set -a
 . ./.env
 set +a
 
-# --- check settings ---
+# --- check settings · проверка настроек ---
 for v in STEAM_USER STEAM_PASS SERVER_NAME SERVER_SHORT_NAME ADMIN_PASSWORD DIFFICULTY GAME_LENGTH \
          MAX_PLAYERS MAX_SPECTATORS DEFAULT_MAP MUTATORS GAME_PORT QUERY_PORT GAMESPY_PORT \
          WEBADMIN_ENABLED WEBADMIN_PORT DATA_DIR; do
   [[ -n "${!v:-}" ]] || die "$v is empty in .env"
 done
-# These may be empty on purpose
+# EN: These may be empty on purpose
+# RU: Эти значения могут быть пустыми намеренно
 export GAME_PASSWORD="${GAME_PASSWORD:-}" MOTD="${MOTD:-}" ADMIN_NAME="${ADMIN_NAME:-}" ADMIN_EMAIL="${ADMIN_EMAIL:-}"
 
 [[ "$STEAM_PASS" != *"'"* ]] || die "STEAM_PASS must not contain a single quote"
@@ -55,7 +70,8 @@ DATA="$(readlink -m "$DATA_DIR")"
 SYSTEM_DIR="$DATA/serverfiles/System"
 LGSM_DIR="$DATA/config-lgsm/kfserver"
 
-# Replace {{NAME}} with the value of the NAME variable. Fails on unknown names.
+# EN: Replace {{NAME}} with the value of the NAME variable. Fails on unknown names.
+# RU: Заменяет {{NAME}} значением переменной NAME. На неизвестном имени останавливается с ошибкой.
 render() {
   LC_ALL=C awk '
     {
@@ -70,7 +86,7 @@ render() {
     }' "$1"
 }
 
-# --- dry run: render into a temp folder and show a summary ---
+# --- dry run: render into a temp folder and show a summary · пробный запуск: создать во временной папке и показать итог ---
 if (( DRY_RUN )); then
   tmp="$(mktemp -d)"
   trap 'rm -rf "$tmp"' EXIT
@@ -90,14 +106,14 @@ if (( DRY_RUN )); then
   exit 0
 fi
 
-# --- prepare folders (the container runs the game as uid 1000) ---
+# --- prepare folders (the container runs the game as uid 1000) · подготовка папок (в контейнере игра работает от uid 1000) ---
 say "Preparing $DATA"
 mkdir -p "$LGSM_DIR" "$SYSTEM_DIR" "$DATA/log"
 
 say "Writing LinuxGSM configs"
 render config/common.cfg.template   > "$LGSM_DIR/common.cfg"
 render config/kfserver.cfg.template > "$LGSM_DIR/kfserver.cfg"
-chmod 600 "$LGSM_DIR/common.cfg"   # has the Steam password
+chmod 600 "$LGSM_DIR/common.cfg"   # has the Steam password · здесь пароль Steam
 
 say "Copying $(find mutators -type f | wc -l) mutator files to serverfiles/System"
 cp -f mutators/* "$SYSTEM_DIR/"

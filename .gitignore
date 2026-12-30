@@ -1,4 +1,4 @@
-# Local settings with real names and passwords
+# Local settings with real names and passwords · местные настройки с настоящими именами и паролями
 .env
-# Game files, LinuxGSM configs and logs created by setup.sh and the container
+# Game files, LinuxGSM configs and logs created by setup.sh and the container · файлы игры, конфиги LinuxGSM и журналы, которые создают setup.sh и контейнер
 data/
